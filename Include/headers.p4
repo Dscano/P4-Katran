@@ -64,8 +64,14 @@ header udp_t {
 }
 const bit<16> UDP_HEADER_LEN = 8;
 
+const bit<8> PROTO_IPIP = 4;
+const bit<8> PROTO_IPV6 = 41;
+
 struct headers_t {
     ethernet_t ethernet;
+    // Headers that the load balancer adds in front of the packet
+    ipv4_t encap_ipv4;
+    ipv6_t encap_ipv6;
     ipv4_t v_ipv4;
     ipv6_t v_ipv6;
     ipv4_t ipv4;
@@ -79,6 +85,7 @@ struct local_metadata_t {
        bool     isIPoIP;
        bool     noHit;
        bit<16>  l4_src_port;
+       bit<16>  l4_dst_port;
 }
 
 struct empty_metadata_t {
