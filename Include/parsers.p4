@@ -35,7 +35,7 @@ parser parser_ingress(packet_in packet,
     state parse_v_ipv6 {
         packet.extract(hdr.v_ipv6);
         transition select(hdr.v_ipv6.next_header) {
-            0x04: parse_ipv6;
+            0x29: parse_ipv6;
             0x06: parse_tcp;
             0x11: parse_udp;
             0x3a: parse_icmp;
@@ -73,12 +73,14 @@ parser parser_ingress(packet_in packet,
     state parse_tcp {
         packet.extract(hdr.tcp);
         local_metadata.l4_src_port = hdr.tcp.src_port;
+        local_metadata.l4_dst_port = hdr.tcp.dst_port;
         transition accept;
     }
 
     state parse_udp {
         packet.extract(hdr.udp);
         local_metadata.l4_src_port = hdr.udp.src_port;
+        local_metadata.l4_dst_port = hdr.udp.dst_port;
         transition accept;
     }
 }
